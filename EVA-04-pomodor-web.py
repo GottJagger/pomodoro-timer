@@ -67,18 +67,18 @@ def alarm():
 def index():
     return render_template('index.html')
 
-@app.route('/upload', methods=['POST'])
+@app.route('/upload', methods=['POST'], endpoint='upload_music')
 def upload():
     if 'music' in request.files:
         filename = music_files.save(request.files['music'])
         playlist.append(music_files.path(filename))
     return redirect(url_for('index'))
 
-@app.route('/start', methods=['POST'])
+@app.route('/start', methods=['POST'], endpoint='start_pomodoro')
 def start():
     global study_interval, break_interval, alarm_thread
-    study_interval = int(request.form['study']) * 60
-    break_interval = int(request.form['break']) * 60
+    study_interval = int(request.form['study_time']) * 60
+    break_interval = int(request.form['break_time']) * 60
     alarm_running.set()
     alarm_thread = threading.Thread(target=alarm, daemon=True)
     alarm_thread.start()

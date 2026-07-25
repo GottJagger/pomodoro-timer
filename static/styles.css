@@ -1,0 +1,30 @@
+body {
+    padding-top: 2rem;
+    background-color: #fdf6f0;
+}
+
+.container {
+    max-width: 480px;
+}
+
+h1 {
+    color: #d9534f;
+}
+
+form {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-top: 0.75rem;
+}
+
+input[type="number"],
+input[type="file"] {
+    margin-bottom: 0.5rem;
+}
+
+button {
+    margin-top: 0.75rem;
+}
