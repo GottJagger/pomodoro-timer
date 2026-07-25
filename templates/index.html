@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro App</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> <!-- Ejemplo de incluir Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> <!-- Ejemplo de incluir un archivo CSS local -->
+</head>
+<body>
+    <div class="container">
+        <h1>Aplicación Pomodoro</h1>
+        <p>Configura tu tiempo de estudio y descanso:</p>
+
+        <form action="{{ url_for('start_pomodoro') }}" method="POST">
+            <label for="study_time">Tiempo de estudio (minutos):</label>
+            <input type="number" id="study_time" name="study_time" min="1" value="25" required>
+
+            <label for="break_time">Tiempo de descanso (minutos):</label>
+            <input type="number" id="break_time" name="break_time" min="1" value="5" required>
+
+            <button type="submit">Iniciar Pomodoro</button>
+        </form>
+
+        <div id="music_upload">
+            <form action="{{ url_for('upload_music') }}" method="POST" enctype="multipart/form-data">
+                <label for="music_file">Subir archivo de música:</label>
+                <input type="file" id="music_file" name="music" accept=".mp3,.wav">
+
+                <button type="submit">Subir</button>
+            </form>
+        </div>
+
+        <div id="notification">
+            {% if notification_message %}
+            <p>{{ notification_message }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script> <!-- Ejemplo de incluir un archivo JavaScript local -->
+</body>
+</html>
