@@ -36,6 +36,14 @@
             <p>{{ notification_message }}</p>
             {% endif %}
         </div>
+
+        {% if current_song %}
+        <audio id="pomodoro-audio" src="{{ url_for('serve_music', filename=current_song) }}" autoplay loop controls></audio>
+        {% endif %}
+
+        <form action="{{ url_for('stop') }}" method="POST">
+            <button type="submit">Detener Pomodoro</button>
+        </form>
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script> <!-- Ejemplo de incluir un archivo JavaScript local -->
